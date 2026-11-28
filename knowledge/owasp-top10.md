@@ -1,3 +1,5 @@
+Versión: 1.0 — Fecha: 2026-11-28
+
 # OWASP Top 10:2025 aplicado a revisión de código
 
 Fuente: OWASP Top 10:2025 (https://owasp.org/Top10/2025/). Lista de categorías de riesgo en aplicaciones web. Es un documento de concientización, no un checklist de pruebas: úsalo para clasificar hallazgos, no para inventarlos. Cada hallazgo debe apoyarse en una línea de código real.

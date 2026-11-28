@@ -1,3 +1,5 @@
+Versión: 1.0 — Fecha: 2026-11-28
+
 # Clean Code y buenas prácticas de programación
 
 Base de conocimiento para el agente de malas prácticas. Reúne principios generalmente aceptados de ingeniería de software (Clean Code, SOLID, refactorización). Los umbrales numéricos son orientativos: si el equipo define otros en `estandares-empresa.md`, esos mandan.

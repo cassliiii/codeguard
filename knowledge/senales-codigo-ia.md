@@ -1,3 +1,5 @@
+Versión: 1.0 — Fecha: 2026-11-28
+
 # Señales de código generado con IA
 
 Base de conocimiento para el agente de procedencia IA. Ninguna señal prueba por sí sola que un código sea de IA, y personas con experiencia también escriben código limpio y bien comentado. Todo se usa como probabilidad con evidencias, nunca como veredicto. Esta lista es una guía práctica, no una verdad científica: revísala con tus propios casos de prueba.
