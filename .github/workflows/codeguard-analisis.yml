@@ -1,0 +1,60 @@
+name: CodeGuard - análisis estático
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Semgrep
+        run: python -m pip install semgrep
+
+      - name: Ejecutar Semgrep
+        # "scan" no necesita cuenta ni token; deja el resultado en JSON para los agentes.
+        run: |
+          mkdir -p reportes
+          semgrep scan --config p/default --json --output reportes/semgrep.json --quiet \
+            --exclude reportes --exclude informes .
+
+      - name: Resumen del análisis
+        if: always()
+        run: |
+          python - <<'EOF'
+          import json, os, collections
+          ruta = "reportes/semgrep.json"
+          resumen = os.environ["GITHUB_STEP_SUMMARY"]
+          with open(resumen, "a", encoding="utf-8") as f:
+              if not os.path.exists(ruta):
+                  f.write("## CodeGuard: no se generó el reporte de Semgrep\n")
+              else:
+                  datos = json.load(open(ruta, encoding="utf-8"))
+                  hallazgos = datos.get("results", [])
+                  conteo = collections.Counter(h["extra"]["severity"] for h in hallazgos)
+                  f.write("## CodeGuard: resultado de Semgrep\n\n")
+                  f.write(f"Hallazgos totales: **{len(hallazgos)}**\n\n")
+                  for sev, n in sorted(conteo.items()):
+                      f.write(f"- {sev}: {n}\n")
+                  f.write("\nDescarga el artefacto `reportes-semgrep` y guárdalo en `reportes/` para que los agentes lo usen.\n")
+          EOF
+
+      - name: Guardar el reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-semgrep
+          path: reportes/semgrep.json
+          if-no-files-found: warn

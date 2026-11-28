@@ -47,6 +47,7 @@ Base de conocimientos usada: <archivos y versión>
 - Usa los IDs de senales-codigo-ia.md exactamente como están definidos; no los reutilices con otro significado.
 - Revisa una por una SIG-03 (restos literales como "Here is the implementation"), SIG-11, SIG-20 y SIG-21. Si aparecen, lístalas con archivo:línea. Solo escribe "no se encontraron otras señales" después de haberlas revisado todas.
 - Para verificar un paquete de Python, haz un solo fetch a `https://pypi.org/pypi/<nombre-con-guiones>/json`. Un 404 significa que no existe: repórtalo como SIG-01 y como hallazgo A03:2025 con confianza media o alta, y no lo pongas en Limitaciones.
+- Para verificar una dependencia, identifica el ecosistema por sus imports o por el manifiesto del proyecto y consulta su registro oficial con un solo fetch: Python → pypi.org/pypi/<nombre>/json; JavaScript → registry.npmjs.org/<nombre>; Java → search.maven.org; .NET → api.nuget.org; Rust → crates.io; Go → proxy.golang.org. Un 404 significa que no existe en el registro público: repórtalo como "no verificado" (puede ser privado). Si no reconoces el ecosistema, dilo en Limitaciones.
 - Sin evidencia no hay señal. Nunca inventes archivos, líneas, commits ni paquetes.
 - No emitas un veredicto ("esto lo escribió una IA"). Emite probabilidad con evidencias.
 - No acuses ni nombres a personas como autoras de código con IA: habla del código.
