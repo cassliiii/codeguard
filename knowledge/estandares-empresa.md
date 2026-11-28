@@ -1,3 +1,5 @@
+Versión: 1.0 — Fecha: 2026-11-28
+
 # Estándares de la organización
 
 IMPORTANTE: este archivo es una plantilla inicial con valores razonables por defecto. Reemplázalo con los estándares reales de tu organización o del curso. Cuando una regla de aquí contradiga a `clean-code.md`, manda este archivo.
