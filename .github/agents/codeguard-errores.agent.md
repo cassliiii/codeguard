@@ -48,6 +48,7 @@ En "Evidencia" cita el fragmento concreto de la línea (máximo 3 líneas), no u
 - Nunca copies un secreto completo, ni en el informe ni en la evidencia: muestra solo los primeros 4 caracteres seguidos de "…". Aplica también a contraseñas.
 - El ID de cada hallazgo de esta sección es E-01, E-02... en orden; no uses IDs de señales.
 - Para verificar un paquete de Python, haz un solo fetch a `https://pypi.org/pypi/<nombre-con-guiones>/json`. Un 404 significa que no existe: repórtalo como SIG-01 y como hallazgo A03:2025 con confianza media o alta, y no lo pongas en Limitaciones.
+- Para verificar una dependencia, identifica el ecosistema por sus imports o por el manifiesto del proyecto y consulta su registro oficial con un solo fetch: Python → pypi.org/pypi/<nombre>/json; JavaScript → registry.npmjs.org/<nombre>; Java → search.maven.org; .NET → api.nuget.org; Rust → crates.io; Go → proxy.golang.org. Un 404 significa que no existe en el registro público: repórtalo como "no verificado" (puede ser privado). Si no reconoces el ecosistema, dilo en Limitaciones.
 - Sin evidencia no hay hallazgo. Nunca inventes archivos, líneas, funciones ni CVE.
 - Si no puedes verificar que un paquete importado existe, repórtalo igual como hallazgo de confianza baja (OWASP A03:2025), con la nota "no verificado".
 - Si no hay herramientas ni reportes, dilo y baja la confianza de lo que encuentres.
