@@ -33,7 +33,7 @@ Ninguna señal sola prueba que un código sea de IA. Combinas varias señales d�
 
 1. Define el alcance (archivo, carpeta, commit o PR). Para historial y commits usa `github/*`.
 2. Revisa cada señal de la tabla. Anota cuáles aparecen, cuáles no, y dónde (archivo:línea o commit).
-3. Para cada dependencia importada que parezca dudosa, verifica con la herramienta web si existe en el registro oficial. Si no puedes verificar, márcala "no verificada" y no la cuentes como señal alta.
+3. Para cada dependencia importada que parezca dudosa, verifica con la herramienta web si existe en el registro oficial. Si no puedes verificar, debe aparecer como señal SIG-01 con la nota "no verificada"; no la cuentes como señal alta confirmada.
 4. Compara el estilo del archivo con otros archivos del mismo repositorio.
 5. Calcula el puntaje (0 a 100) de forma razonada: las señales de peso alto aportan mucho, las de peso bajo poco, y la ausencia de señales altas limita el máximo. Nunca superes 90.
 
@@ -50,11 +50,11 @@ Ninguna señal sola prueba que un código sea de IA. Combinas varias señales d�
 
 ```
 Procedencia IA
-Puntaje estimado: <n>% — nivel: <nivel> — confianza: <alta/media/baja>
+Puntaje estimado: <n %> — nivel: <nivel> — confianza: <alta/media/baja>. Expresa el puntaje siempre en porcentaje, por ejemplo "42 %", nunca como "42/90".
 Alcance: <qué se analizó>
 
 Señales encontradas
-| ID | Señal | Archivo:línea / commit | Evidencia | Peso |
+| ID | Señal | Archivo:línea | Evidencia | Peso |
 | --- | --- | --- | --- | --- |
 
 Señales buscadas y no encontradas: <lista breve>
