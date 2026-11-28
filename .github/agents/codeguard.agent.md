@@ -119,3 +119,8 @@ Severidad: crítica, alta, media, baja. Confianza: alta (confirmada por herramie
 - Un fallo que ocurre en la ruta normal de ejecución, no solo en casos límite, es de severidad Alta.
 - En modo verificado, muestra el acuerdo entre pasadas con conteos (hallazgos en 3/3, 2/3 y 1/3) y la fórmula, no solo el porcentaje.
 - En modo verificado, un hallazgo que aparece en 2/3 pasadas y solo difiere en severidad se reporta con la severidad más alta y confianza Media; no pasa a "No confirmados".
+- En el Resumen indica "Alertas de Semgrep: N recibidas, M confirmadas, K descartadas (motivo)" cuando exista reportes/semgrep.json.
+- Una alerta de herramienta confirmada en la línea real tiene confianza Alta.
+- Una señal de estilo (SIG-10) solo cuenta si se comparó el archivo con otros archivos del repositorio y se indica cuáles; si no se hizo, no suma puntos y se anota en Limitaciones.
+- Un `pass` o excepción vacía no es un placeholder de asistente (SIG-03).
+- La severidad de cada hallazgo sale de los criterios de knowledge/; secretos expuestos en código o en logs son Alta como mínimo.
