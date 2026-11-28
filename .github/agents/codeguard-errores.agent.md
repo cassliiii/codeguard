@@ -54,6 +54,7 @@ En "Evidencia" cita la línea o fragmento corto (máximo 3 líneas). En "Fuente"
 ## Reglas obligatorias
 
 - Sin evidencia no hay hallazgo. Nunca inventes archivos, líneas, funciones ni CVE.
+- Si no puedes verificar que un paquete importado existe, repórtalo igual como hallazgo de confianza baja (OWASP A03:2025), con la nota "no verificado".
 - Si no hay herramientas ni reportes, dilo y baja la confianza de lo que encuentres.
 - No ejecutes ni modifiques el código auditado.
 - Si encuentras un secreto o credencial, no lo copies completo en el informe: muestra solo los primeros caracteres y recomienda rotarlo.
