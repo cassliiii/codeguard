@@ -19,7 +19,11 @@ export default defineConfig({
     'Auditoría de código JavaScript y Node.js con evidencia: procedencia IA, errores y malas prácticas.',
   base: `/${REPO_NOMBRE}/`,
   cleanUrls: true,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `/${REPO_NOMBRE}/logo.svg` }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `/${REPO_NOMBRE}/logo.svg` }],
+    // Tema claro por defecto; el visitante puede cambiarlo y se recuerda su elección
+    ['script', {}, "try{if(!localStorage.getItem('vitepress-theme-appearance'))localStorage.setItem('vitepress-theme-appearance','light')}catch(e){}"],
+  ],
   themeConfig: {
     logo: '/logo.svg',
     siteTitle: 'CodeGuard',
@@ -29,6 +33,7 @@ export default defineConfig({
       { text: 'Criterios técnicos', link: '/criterios/procedencia-ia', activeMatch: '/criterios/' },
       { text: 'Validación', link: '/validacion' },
       { text: 'Créditos', link: '/creditos' },
+      { text: 'Repositorio', link: `https://github.com/${REPO_USUARIO}/${REPO_NOMBRE}` },
     ],
     sidebar: [
       {
@@ -36,7 +41,8 @@ export default defineConfig({
         items: [
           { text: 'Qué es CodeGuard', link: '/guia/que-es' },
           { text: 'Cómo funciona', link: '/guia/como-funciona' },
-          { text: 'Modos de uso', link: '/guia/modos-de-uso' },
+          { text: 'Según tu licencia', link: '/guia/modos-de-uso' },
+          { text: 'Modo rápido y verificado', link: '/guia/rapido-y-verificado' },
         ],
       },
       {

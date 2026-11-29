@@ -13,10 +13,12 @@ hero:
       text: Empezar en 5 minutos
       link: /guia/inicio-rapido
     - theme: alt
-      text: Cómo funciona
-      link: /guia/como-funciona
+      text: Ver repositorio
+      link: https://github.com/cassliiii/codeguard
+      target: _blank
+      rel: noopener
     - theme: alt
-      text: Modos de uso
+      text: Según tu licencia
       link: /guia/modos-de-uso
 features:
   - icon: 🧬
@@ -40,15 +42,15 @@ features:
     link: /personalizacion
     linkText: Personalizar
   - icon: 🔁
-    title: Modo verificado
-    details: Tres pasadas independientes para medir la estabilidad del resultado y dejar fuera lo que no se confirma.
-    link: /guia/uso
-    linkText: Cómo ejecutarlo
+    title: Modo rápido y verificado
+    details: Una pasada para el día a día o tres pasadas independientes para medir la estabilidad del resultado y dejar fuera lo que no se confirma.
+    link: /guia/rapido-y-verificado
+    linkText: Ver los modos
   - icon: 🔓
     title: Con o sin licencia
     details: Funciona con agentes de Copilot, con cualquier chat de IA o solo con herramientas gratuitas como ESLint, Semgrep y npm audit.
     link: /guia/modos-de-uso
-    linkText: Elegir modo
+    linkText: Elegir ruta
 ---
 
 <div style="max-width:1152px;margin:48px auto 0;padding:0 24px">

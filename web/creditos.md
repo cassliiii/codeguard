@@ -31,6 +31,3 @@ Una solución práctica que identifica si el código fuente de un programa fue g
 
 A las comunidades que mantienen las fuentes en las que se apoya el proyecto: OWASP, MITRE (CWE), Node.js, Express, ESLint, Biome, Semgrep y nodebestpractices, y a los autores de los estudios citados en [Fuentes y límites](/criterios/fuentes).
 
-## Licencia
-
-Define aquí la licencia del repositorio (por ejemplo MIT) y añade el archivo `LICENSE` en la raíz.

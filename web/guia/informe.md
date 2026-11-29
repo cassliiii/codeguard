@@ -17,6 +17,10 @@ El informe es un archivo Markdown en `informes/`. Tiene siempre la misma estruct
 
 ## Ejemplo (fragmento real de una corrida)
 
+<TerminalDemo name="informe" />
+
+El mismo fragmento en Markdown:
+
 ```markdown
 ## Resumen
 Semáforo: ROJO. Hay errores críticos y altos con confianza media o alta.

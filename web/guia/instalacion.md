@@ -6,8 +6,8 @@
 | --- | --- | --- |
 | Node.js LTS y npm | Pruebas, ESLint y npm audit | Sí |
 | Git | Clonar y versionar | Sí |
-| VS Code con GitHub Copilot | Agentes de Copilot (modo 3) | Solo modo 3 |
-| Cuenta de GitHub | MCP de GitHub y flujo de pull requests | Solo modo 3 y CI |
+| VS Code con GitHub Copilot | Agentes de Copilot (ruta 3) | Solo ruta 3 |
+| Cuenta de GitHub | MCP de GitHub y flujo de pull requests | Solo ruta 3 y CI |
 | Python (`pip`) o Docker | Semgrep | Opcional |
 
 ## Estructura del repositorio
@@ -42,7 +42,7 @@ npm install
 
 Instala ESLint y `eslint-plugin-security`. Comprueba con `npm test` que las 8 pruebas pasan.
 
-## Paso 2: configurar el MCP de GitHub (solo modo 3)
+## Paso 2: configurar el MCP de GitHub (solo ruta 3)
 
 Crea `.vscode/mcp.json`:
 

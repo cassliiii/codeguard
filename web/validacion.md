@@ -29,7 +29,7 @@ npm test                      # 8 pruebas deben pasar
 .\scripts\analizar.ps1        # genera los reportes
 ```
 
-Luego, con el modo que uses:
+Luego, con la ruta que uses:
 
 ```text
 revisa casos-prueba/pagos.js
