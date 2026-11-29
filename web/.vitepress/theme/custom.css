@@ -115,3 +115,146 @@
   font-size: 16px;
   font-weight: 600;
 }
+
+/* ===== Rutas según licencia y modos de ejecución ===== */
+.rutas {
+  max-width: 1152px;
+  margin: 8px auto 0;
+  padding: 24px 24px 8px;
+}
+.rutas-titulo {
+  margin: 0;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.rutas-sub {
+  margin: 6px 0 20px;
+  color: var(--vp-c-text-2);
+}
+.rutas-sub2 {
+  margin: 28px 0 12px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.rutas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.ruta {
+  --acento: var(--vp-c-brand-2);
+  position: relative;
+  display: block;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-top: 3px solid var(--acento);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: var(--vp-c-text-1);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.ruta:hover {
+  transform: translateY(-3px);
+  border-color: var(--acento);
+  box-shadow: 0 10px 28px -14px var(--acento);
+}
+.ruta.r1 { --acento: #22c55e; }
+.ruta.r2 { --acento: #06b6d4; }
+.ruta.r3 { --acento: #6366f1; }
+.ruta-num {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--acento);
+}
+.ruta.r1 .ruta-num { color: #04140a; }
+.ruta h3 {
+  margin: 12px 0 2px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ruta-lema {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+.ruta dl { margin: 0 0 14px; }
+.ruta dt {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-text-3);
+}
+.ruta dd {
+  margin: 1px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ruta-cmd {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-divider);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.modos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.modo {
+  display: block;
+  padding: 16px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: var(--vp-c-text-1);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.modo:hover { border-color: var(--vp-c-brand-2); transform: translateY(-2px); }
+.modo h3 { margin: 6px 0 2px; font-size: 17px; font-weight: 700; }
+.modo p { margin: 0; font-size: 14px; color: var(--vp-c-text-2); }
+.modo-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-brand-1);
+}
+@media (max-width: 860px) {
+  .rutas-grid, .modos-grid { grid-template-columns: 1fr; }
+}
+/* En la página de rutas el bloque va dentro del documento */
+.vp-doc .rutas { padding: 0; margin: 20px 0 28px; max-width: none; }
+.vp-doc .rutas-titulo { display: none; }
+.vp-doc .rutas-sub:first-of-type { display: none; }
+.ruta, .modo { min-width: 0; }
+.rutas-grid > *, .modos-grid > * { min-width: 0; }
+.rutas { padding-bottom: 32px; }
+.vp-doc .rutas { padding-bottom: 0; }
+.vp-doc .ruta, .vp-doc .modo { color: var(--vp-c-text-1); font-weight: 400; }
+.vp-doc .ruta h3, .vp-doc .modo h3 { color: var(--vp-c-text-1); margin-top: 12px; border: 0; padding: 0; }
+.vp-doc .ruta dd, .vp-doc .ruta-lema, .vp-doc .modo p { color: var(--vp-c-text-2); }
+.vp-doc .ruta dt { color: var(--vp-c-text-3); }
+.vp-doc .modo-tag { color: var(--vp-c-brand-1); }
+.vp-doc .ruta-cmd { color: var(--vp-c-brand-1); }
+.vp-doc .ruta-num { color: #fff; }
+.vp-doc .ruta.r1 .ruta-num { color: #04140a; }
+@media (max-width: 1100px) { .vp-doc .rutas-grid { grid-template-columns: 1fr; } }
+.ruta-cmd { white-space: normal; word-break: break-all; }

@@ -2,6 +2,8 @@
 
 ## Con los agentes de Copilot
 
+<TerminalDemo name="rapido" />
+
 Selecciona el agente en el chat y escribe la orden.
 
 | Qué quieres revisar | Orden |
@@ -49,6 +51,10 @@ Usa el prompt de `docs/PROMPT.md` junto con los cuatro archivos de `knowledge/`.
 4. Ejecutar de nuevo y, si el cambio es crítico, en modo verificado.
 
 ## Cuándo usar el modo verificado
+
+<TerminalDemo name="verificado" />
+
+Detalle completo en [Modo rápido y verificado](/guia/rapido-y-verificado).
 
 - Cambios en autenticación, pagos o acceso a datos.
 - Antes de una entrega o un release.

@@ -20,6 +20,8 @@ npm install
 
 :::
 
+<TerminalDemo name="clonar" />
+
 ## 2. Comprueba que las pruebas unitarias pasan
 
 ```bash
@@ -27,6 +29,8 @@ npm test
 ```
 
 Debes ver `# pass 8` y `# fail 0`. Node trae su ejecutor de pruebas integrado (`node:test`), así que no hace falta instalar Jest ni Vitest.
+
+<TerminalDemo name="pruebas" />
 
 ## 3. Genera los reportes de herramientas
 
@@ -36,28 +40,34 @@ Debes ver `# pass 8` y `# fail 0`. Node trae su ejecutor de pruebas integrado (`
 
 El script ejecuta ESLint, npm audit (si hay `package-lock.json`) y Semgrep (local o con Docker). Si Semgrep no está disponible, se omite y el informe lo declara.
 
+<TerminalDemo name="analizar" />
+
 ## 4. Ejecuta CodeGuard
 
-Elige tu modo ([ver comparación](/guia/modos-de-uso)):
+Elige tu ruta ([ver comparación](/guia/modos-de-uso)):
 
 ::: code-group
 
-```text [Copilot (modo 3)]
+```text [Copilot (ruta 3)]
 Selecciona el agente codeguard en el chat y escribe:
 revisa casos-prueba/pagos.js
 ```
 
-```text [Otro asistente (modo 2)]
+```text [Otro asistente (ruta 2)]
 Adjunta knowledge/, pagos.js y package.json,
 luego pega el prompt de docs/PROMPT.md
 ```
 
-```powershell [Sin IA (modo 1)]
+```powershell [Sin IA (ruta 1)]
 npm run lint
 # Los reportes ya están en reportes/
 ```
 
 :::
+
+Así se ve en Copilot (ruta 3):
+
+<TerminalDemo name="rapido" />
 
 ## 5. Lee el informe
 

@@ -1,5 +1,7 @@
 # Cómo funciona
 
+<FlowDiagram />
+
 ![Arquitectura de CodeGuard](/arquitectura.svg)
 
 ## El flujo en cinco pasos
@@ -36,6 +38,8 @@ Los agentes se pueden usar por separado o a través del orquestador.
 Si las reglas estuvieran dentro de los agentes, cada cambio de estándar exigiría reescribir prompts y volver a probar todo. Al separarlas, el procedimiento (qué hacer) queda en los agentes y el criterio (qué es un error, qué umbral aplica) queda en archivos versionados que cualquier equipo puede editar.
 
 ## Modo rápido y modo verificado
+
+Resumen. El detalle está en [Modo rápido y verificado](/guia/rapido-y-verificado).
 
 | Modo | Cómo funciona | Cuándo usarlo |
 | --- | --- | --- |
