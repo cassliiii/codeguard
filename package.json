@@ -1,0 +1,17 @@
+{
+  "name": "codeguard",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "test": "node --test casos-prueba/utils.test.js",
+    "lint": "eslint casos-prueba",
+    "lint:json": "eslint casos-prueba -f json -o reportes/eslint.json",
+    "audit:json": "npm audit --json > reportes/npm-audit.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-security": "^3.0.0",
+    "globals": "^15.0.0"
+  }
+}

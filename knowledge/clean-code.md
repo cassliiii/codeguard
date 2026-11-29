@@ -1,72 +1,67 @@
-Versión: 1.0 — Fecha: 2026-11-28
+# Buenas prácticas y malas prácticas (JavaScript / Node.js backend)
 
-# Clean Code y buenas prácticas de programación
+Versión 2.0 · 2026-11-29 · Fuente única para `codeguard-malas-practicas`.
 
-Base de conocimiento para el agente de malas prácticas. Reúne principios generalmente aceptados de ingeniería de software (Clean Code, SOLID, refactorización). Los umbrales numéricos son orientativos: si el equipo define otros en `estandares-empresa.md`, esos mandan.
+Etiquetas: **[OF]** fuente oficial o valor por defecto de herramienta · **[CP]** criterio propio. Los umbrales son valores por defecto de ESLint, Biome o nodebestpractices cuando se indica; `estandares-empresa.md` puede sobrescribirlos.
 
-Cómo citar: usa el identificador, por ejemplo "CC-05".
+Reglas generales:
+- Una mala práctica es de mantenibilidad. Nunca supera severidad **Media**. Si el problema provoca un fallo o una vulnerabilidad, es un ERR (ver `owasp-top10.md`) y aquí no se repite.
+- Severidad por defecto: Baja. Se indica Media donde corresponde.
+- Un umbral solo se reporta con la medición real (líneas, conteos) y la función citada.
 
-## Nombres y legibilidad
+## Complejidad y tamaño
+| ID | Práctica | Umbral | Sev. | Origen |
+| --- | --- | --- | --- | --- |
+| CC-01 | Complejidad cognitiva por función | mayor que 15 | Media | [OF] valor por defecto de Biome `noExcessiveCognitiveComplexity` |
+| CC-02 | Complejidad ciclomática por función | mayor que 20 | Media | [OF] ESLint `complexity` (defecto 20) |
+| CC-03 | Anidamiento de bloques | mayor que 4 | Media | [OF] ESLint `max-depth` (defecto 4) |
+| CC-04 | Callbacks anidados ("callback hell") | 3 o más niveles (ESLint tolera 10) | Media | [CP]; referencia `max-nested-callbacks` |
+| CC-05 | Parámetros por función | mayor que 3 | Baja | [OF] ESLint `max-params` (defecto 3) |
+| CC-06 | Longitud de función | mayor que 50 líneas | Media | [OF] ESLint `max-lines-per-function` (defecto 50) |
+| CC-07 | Longitud de archivo | mayor que 300 líneas | Baja | [OF] ESLint `max-lines` (defecto 300) |
+| CC-08 | Literales repetidos o números mágicos (umbrales, puertos, tasas) | texto repetido 3 veces o más | Baja | [CP]; Sonar S1192 existe pero su umbral no fue verificado |
+| CC-09 | Código duplicado | bloques de 6 líneas o más repetidos 3 veces o más | Media | [CP]; herramienta sugerida `jscpd` |
 
-| ID | Regla | Señal de incumplimiento |
-| --- | --- | --- |
-| CC-01 | Los nombres revelan la intención | Variables como `d`, `tmp`, `data2`, funciones como `process()` o `handle()` sin más contexto |
-| CC-02 | Sin números ni textos mágicos | Constantes literales (`if status == 3`, `sleep(86400)`) sin nombre que las explique |
-| CC-03 | Convención de nombres consistente | Mezcla de `camelCase` y `snake_case` en el mismo módulo |
-| CC-04 | El código se explica solo; los comentarios explican el porqué | Comentarios que repiten lo que hace la línea, o que disculpan código confuso |
-| CC-05 | Sin código comentado ni muerto | Bloques comentados, funciones sin referencias, imports sin usar |
+## Higiene del lenguaje
+| ID | Práctica | Umbral | Sev. | Origen |
+| --- | --- | --- | --- | --- |
+| CC-10 | Variables, imports o parámetros sin uso; código inalcanzable o comentado | cualquier caso | Baja | [OF] ESLint `no-unused-vars`, `no-unreachable` (recomendadas) |
+| CC-11 | `var` en lugar de `let/const` | cualquier caso | Baja | [OF] ESLint `no-var`, `prefer-const` |
+| CC-12 | Igualdad laxa `==` en lugar de `===` | cualquier caso | Baja | [OF] ESLint `eqeqeq` |
+| CC-13 | Ternarios anidados | 2 o más niveles | Baja | [OF] ESLint `no-nested-ternary` |
+| CC-14 | Funciones `async` sin `await`; promesas anidadas en vez de `async/await` | cualquier caso | Baja | [OF] ESLint `require-await`; nodebestpractices (async/await) |
+| CC-15 | Nombres genéricos (`data`, `tmp`, `x`, `handler2`) o sin convención camelCase | repetido en el archivo | Baja | [OF] nodebestpractices (convenciones de nombres) |
+| CC-16 | Comentarios que explican el "qué" en lugar del "porqué"; comentarios obsoletos; TODO/FIXME sin dueño ni fecha | 3 o más | Baja | [CP] |
+| CC-17 | Estilos de módulo mezclados sin motivo (`require` y `import`) | mismo paquete | Baja | [CP] |
+| CC-18 | APIs de Node deprecadas: `new Buffer()` (DEP0005), `fs.exists` (DEP0034), `util.isArray` (DEP0044) | cualquier caso | Media | [OF] lista de deprecaciones de Node |
 
-## Funciones y clases
+## Errores y registro (aspecto de mantenibilidad)
+| ID | Práctica | Umbral | Sev. | Origen |
+| --- | --- | --- | --- | --- |
+| CC-19 | `throw` o `reject` con valores que no son `Error` (strings, objetos) | cualquier caso | Media | [OF] ESLint `no-throw-literal`, `prefer-promise-reject-errors`; nodebestpractices (objeto Error) |
+| CC-20 | Manejo de errores disperso: cada ruta responde su error a mano, sin manejador central | 3 o más rutas | Media | [OF] nodebestpractices (manejo centralizado); Express (error-handling middleware) |
+| CC-21 | `console.log` como logging en servicios, sin niveles ni formato estructurado | cualquier caso | Baja | [OF] nodebestpractices (logger maduro: pino, winston) |
 
-| ID | Regla | Señal de incumplimiento |
-| --- | --- | --- |
-| CC-10 | Una función hace una sola cosa | Función con varias secciones separadas por comentarios; nombre con "y" o "and" |
-| CC-11 | Funciones cortas (orientativo: hasta 40 líneas) | Funciones de cientos de líneas |
-| CC-12 | Pocos parámetros (orientativo: hasta 4) | Funciones con 6 o más parámetros, o con banderas booleanas que cambian su comportamiento |
-| CC-13 | Complejidad ciclomática baja (orientativo: hasta 10) | `if` y bucles anidados a más de 3 niveles |
-| CC-14 | Clases con una responsabilidad | Clases "Manager" o "Utils" que hacen de todo |
-| CC-15 | Sin efectos secundarios ocultos | Una función llamada `get_x` que además modifica estado o escribe en disco |
+## Estructura y configuración
+| ID | Práctica | Umbral | Sev. | Origen |
+| --- | --- | --- | --- | --- |
+| CC-22 | Lógica de negocio o acceso a datos dentro del controlador/ruta | handler con más de 30 líneas o con consultas directas | Media | [OF] nodebestpractices (capas, Express dentro de sus límites); umbral [CP] |
+| CC-23 | Estructura por tipo técnico en vez de componentes de dominio | proyecto con 3 o más dominios mezclados | Baja | [OF] nodebestpractices (estructura por componentes) |
+| CC-24 | Configuración: `process.env` disperso por el código, sin validación ni valores por defecto al arrancar; constantes de entorno quemadas | 3 o más lecturas fuera de un módulo de configuración | Media | [OF] nodebestpractices (configuración jerárquica, fallar rápido) |
+| CC-25 | Estado global mutable de módulo compartido entre peticiones (el servidor debe ser sin estado) | cualquier caso | Media | [OF] nodebestpractices (sin estado); [CP] |
+| CC-26 | Sin cierre ordenado del proceso (`SIGTERM`/`SIGINT`) ni cierre de servidor y conexiones | servicio sin ningún manejador | Baja | [OF] nodebestpractices (shutdown); Express production best practices |
 
-## Estructura y diseño
+## Dependencias y pruebas
+| ID | Práctica | Umbral | Sev. | Origen |
+| --- | --- | --- | --- | --- |
+| CC-27 | Dependencias: sin lockfile, versiones `*`/`latest`, paquetes de desarrollo en `dependencies`, paquetes declarados sin uso | cualquier caso | Media | [OF] nodebestpractices (bloquear dependencias, `npm ci`) |
+| CC-28 | Pruebas ausentes o parciales: funciones exportadas o rutas sin prueba; pruebas sin aserciones | cobertura inferior a EST-12 o funciones públicas sin prueba | Media | [OF] nodebestpractices (pruebas); umbral desde `estandares-empresa.md` |
 
-| ID | Regla | Señal de incumplimiento |
-| --- | --- | --- |
-| CC-20 | Sin duplicación (DRY) | Bloques copiados y pegados con pequeñas variaciones |
-| CC-21 | Separación de responsabilidades | Lógica de negocio mezclada con acceso a datos o con presentación |
-| CC-22 | Bajo acoplamiento | Módulos que dependen de detalles internos de otros; dependencias circulares |
-| CC-23 | Dependencias inyectadas, no creadas dentro | Clases que instancian directamente sus conexiones o servicios, lo que impide probarlas |
-| CC-24 | Variables globales y estado compartido mínimos | Estado mutable global usado por varias funciones |
-
-## Manejo de errores
-
-| ID | Regla | Señal de incumplimiento |
-| --- | --- | --- |
-| CC-30 | Capturar excepciones específicas | `except Exception`, `catch (e)` genérico, `except:` vacío |
-| CC-31 | No silenciar errores | Bloque `catch` vacío o que solo hace `pass` |
-| CC-32 | Mensajes de error útiles | Mensajes como "error" o "algo salió mal" sin contexto |
-| CC-33 | Liberar recursos siempre | Archivos o conexiones abiertas sin `with`, `finally` o equivalente |
-| CC-34 | No usar excepciones para el flujo normal | Excepciones como mecanismo de control habitual |
-
-## Configuración, pruebas y documentación
-
-| ID | Regla | Señal de incumplimiento |
-| --- | --- | --- |
-| CC-40 | Configuración fuera del código | URLs, rutas y credenciales fijas en el código fuente |
-| CC-41 | El código nuevo viene con pruebas | Módulos nuevos sin pruebas en el mismo cambio |
-| CC-42 | Las pruebas verifican algo | Pruebas sin aserciones, o que solo comprueban que "no falla" |
-| CC-43 | Pruebas independientes y repetibles | Pruebas que dependen del orden de ejecución o de datos externos |
-| CC-44 | Funciones públicas documentadas | API pública sin descripción de entradas, salidas y errores |
-
-## Criterios de severidad para malas prácticas
-
-| Severidad | Criterio |
+## Fuera de catálogo
+| ID | Uso |
 | --- | --- |
-| Alta | Puede ocultar errores o hace el código muy difícil de cambiar con seguridad (errores silenciados, funciones enormes, ausencia total de pruebas en lógica crítica) |
-| Media | Dificulta el mantenimiento (duplicación, acoplamiento, nombres pobres en código central) |
-| Baja | Mejora menor (un número mágico aislado, un comentario redundante) |
+| CC-99 | Mala práctica que no encaja en ninguna fila. Criterio general, severidad Baja, se indica "fuera de catálogo" |
 
-## Reglas de uso
-
-- Reporta solo lo que se pueda señalar en una línea concreta. Si el mismo problema se repite, agrúpalo en un solo hallazgo con la lista de ubicaciones.
-- No reportes preferencias de estilo que no estén en este archivo ni en `estandares-empresa.md`.
-- Una mala práctica no es un error: si el código falla, el hallazgo va al agente de errores.
+## Cruces con otros archivos (evitar duplicados)
+- Bloqueo del event loop, promesas sin manejo, secretos y `catch` vacío son **ERR**, no CC.
+- APIs deprecadas se reportan aquí (CC-18) y se citan como señal débil en `senales-codigo-ia.md` (SIG-06) sin duplicar el hallazgo.

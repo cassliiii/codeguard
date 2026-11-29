@@ -1,30 +1,22 @@
-# Ejecuta Semgrep sobre una ruta y deja el reporte en reportes/semgrep.json
-# Uso (desde la raíz del repo):  .\scripts\analizar.ps1 casos-prueba
-param(
-    [Parameter(Mandatory = $true)][string]$Ruta,
-    [string]$Salida = "reportes/semgrep.json"
-)
+# Genera reportes/ con ESLint, npm audit y Semgrep. Uso: .\scripts\analizar.ps1 [-Ruta casos-prueba]
+param([string]$Ruta = "casos-prueba")
+$ErrorActionPreference = "Continue"
+New-Item -ItemType Directory -Force -Path reportes | Out-Null
 
-if (-not (Get-Command semgrep -ErrorAction SilentlyContinue)) {
-    Write-Error "Semgrep no está instalado. Ejecuta: python -m pip install semgrep"
-    exit 1
+Write-Host "1/3 ESLint"
+npx eslint $Ruta -f json -o reportes/eslint.json
+
+Write-Host "2/3 npm audit"
+if (Test-Path package-lock.json) { npm audit --json > reportes/npm-audit.json }
+else { Write-Host "Sin package-lock.json: se omite npm audit" }
+
+Write-Host "3/3 Semgrep"
+$cfg = @("--config","p/javascript","--config","p/nodejs","--config","p/security-audit","--metrics=off")
+if (Get-Command semgrep -ErrorAction SilentlyContinue) {
+  semgrep scan @cfg --json --output reportes/semgrep.json $Ruta
+} elseif (Get-Command docker -ErrorAction SilentlyContinue) {
+  docker run --rm -v "${PWD}:/src" semgrep/semgrep semgrep scan @cfg --json --output /src/reportes/semgrep.json /src/$Ruta
+} else {
+  Write-Host "Semgrep no disponible: se omite (el agente lo declarará)"
 }
-
-# Evita errores de codificación de caracteres en Windows
-$env:PYTHONUTF8 = "1"
-
-New-Item -ItemType Directory -Force -Path (Split-Path $Salida) | Out-Null
-
-semgrep scan --config p/default --json --output $Salida --quiet `
-    --exclude reportes --exclude informes $Ruta
-
-if (-not (Test-Path $Salida)) {
-    Write-Error "No se generó $Salida"
-    exit 1
-}
-
-$datos = Get-Content $Salida -Raw -Encoding UTF8 | ConvertFrom-Json
-Write-Host ("Reporte guardado en {0}" -f $Salida)
-Write-Host ("Hallazgos totales: {0}" -f $datos.results.Count)
-$datos.results | Group-Object { $_.extra.severity } |
-    ForEach-Object { Write-Host ("  {0}: {1}" -f $_.Name, $_.Count) }
+Write-Host "Listo: revisa la carpeta reportes/"

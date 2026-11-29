@@ -1,43 +1,36 @@
-Versión: 1.0 — Fecha: 2026-11-28
+# Estándares de la empresa (plantilla JavaScript / Node.js backend)
 
-# Estándares de la organización
+Versión 2.0 · 2026-11-29 · Plantilla editable. Los valores son por defecto, derivados de las fuentes citadas, y la organización debe reemplazarlos por los suyos.
 
-IMPORTANTE: este archivo es una plantilla inicial con valores razonables por defecto. Reemplázalo con los estándares reales de tu organización o del curso. Cuando una regla de aquí contradiga a `clean-code.md`, manda este archivo.
+Reglas de uso:
+- Si un EST define un umbral, prevalece sobre el valor por defecto de `clean-code.md`.
+- Ningún EST puede relajar un ERR de seguridad de `owasp-top10.md`.
+- Un incumplimiento se reporta como mala práctica con severidad Baja, o Media donde se indica. Si un EST dice "[EDITAR]", el agente usa el valor por defecto e informa que es un valor por defecto.
+- Etiquetas: **[OF]** fuente oficial · **[CP]** criterio propio.
 
-Cómo citar: usa el identificador, por ejemplo "EST-03".
-
-## Código y estilo
-
-| ID | Estándar | Valor |
-| --- | --- | --- |
-| EST-01 | Convención de nombres | Variables y funciones en `snake_case` (Python) o `camelCase` (JavaScript, Java); clases en `PascalCase`; constantes en `MAYUSCULAS_CON_GUION_BAJO` |
-| EST-02 | Longitud máxima de función | 40 líneas |
-| EST-03 | Complejidad ciclomática máxima | 10 |
-| EST-04 | Parámetros máximos por función | 4 |
-| EST-05 | Idioma de nombres y comentarios | Definir (español o inglés) y no mezclar |
-| EST-06 | Formateo automático | Obligatorio: Black o Prettier, según el lenguaje |
-
-## Seguridad
-
-| ID | Estándar | Valor |
-| --- | --- | --- |
-| EST-10 | Secretos | Prohibido guardar credenciales, tokens o claves en el repositorio; usar variables de entorno o un gestor de secretos |
-| EST-11 | Dependencias | Versiones fijadas con archivo de bloqueo; solo registros oficiales; revisar cada dependencia nueva |
-| EST-12 | Entradas externas | Toda entrada del usuario se valida; las consultas a base de datos usan parámetros, nunca concatenación |
-| EST-13 | Registros (logs) | Sin datos personales ni secretos en los logs |
-
-## Calidad y proceso
-
-| ID | Estándar | Valor |
-| --- | --- | --- |
-| EST-20 | Pruebas | Todo código nuevo incluye pruebas; cobertura mínima de 70 % en lógica de negocio |
-| EST-21 | Revisión de código | Todo cambio pasa por Pull Request con al menos una persona revisora |
-| EST-22 | Mensajes de commit | Descriptivos; un cambio lógico por commit |
-| EST-23 | Declaración de uso de IA | El Pull Request indica si se usó IA para generar código y en qué partes; el código generado se revisa con el mismo rigor que el escrito a mano |
-| EST-24 | Documentación | README con instrucciones de instalación y uso; funciones públicas documentadas |
-
-## Cómo se usa este archivo
-
-- El agente de malas prácticas compara el código contra estas reglas y cita el identificador.
-- El agente de errores usa EST-10 a EST-13 como criterio de seguridad de la organización.
-- El agente de procedencia IA puede usar EST-23: si el PR no declara uso de IA y las señales son altas, se menciona como observación de proceso, sin acusar a nadie.
+| ID | Estándar | Valor por defecto | Sev. si se incumple | Origen |
+| --- | --- | --- | --- | --- |
+| EST-01 | Versión de Node.js | LTS activa, declarada en `engines` de `package.json` [EDITAR] | Media | [OF] política de releases de Node |
+| EST-02 | Sistema de módulos | ESM (`"type": "module"`) en código nuevo [EDITAR] | Baja | [CP] |
+| EST-03 | Tipado | TypeScript en modo estricto o JSDoc con `checkJs` [EDITAR] | Baja | [CP] |
+| EST-04 | Linter | ESLint con la configuración recomendada ejecutándose en CI | Media | [OF] ESLint |
+| EST-05 | Formato | Prettier (o Biome) con configuración versionada | Baja | [CP] |
+| EST-06 | Framework HTTP | El definido por el equipo (Express, Fastify, Nest) [EDITAR] | Baja | [CP] |
+| EST-07 | Validación de entrada | Esquema en el borde (zod, joi o ajv) para `body`, `query` y `params` | Media | [OF] OWASP Cheat Sheet |
+| EST-08 | Logging | Logger estructurado con niveles (pino o winston); sin datos sensibles | Media | [OF] nodebestpractices |
+| EST-09 | Secretos | Variables de entorno o gestor de secretos; nunca en el repo | Alta (ERR-13) | [OF] OWASP |
+| EST-10 | Configuración | Un único módulo que lee y valida `process.env` al arrancar | Media | [OF] nodebestpractices |
+| EST-11 | Manejo de errores | Manejador central y clases de error propias que extienden `Error` | Media | [OF] nodebestpractices |
+| EST-12 | Pruebas | Cobertura mínima 70 % en lógica de negocio [EDITAR]; framework: `node:test`, Vitest o Jest | Media | [CP] valor inicial |
+| EST-13 | Dependencias | Lockfile versionado, instalación con `npm ci`, sin `*` ni `latest` | Media | [OF] nodebestpractices |
+| EST-14 | Auditoría de dependencias | `npm audit` en CI, falla ante vulnerabilidades altas o críticas [EDITAR] | Media | [CP] |
+| EST-15 | Complejidad | Cognitiva máx. 15 y ciclomática máx. 20 | Media | [OF] Biome / ESLint |
+| EST-16 | Tamaño de función y archivo | Función máx. 50 líneas, archivo máx. 300 | Baja | [OF] ESLint |
+| EST-17 | Estructura de proyecto | Carpetas por componente de dominio, con capas (ruta, servicio, acceso a datos) | Baja | [OF] nodebestpractices |
+| EST-18 | Commits | Mensajes descriptivos; convención acordada (por ejemplo Conventional Commits) [EDITAR] | Baja | [CP] |
+| EST-19 | Pull requests | Revisión humana obligatoria antes de integrar a la rama principal | Media | [CP] |
+| EST-20 | Tamaño de PR | Hasta 400 líneas cambiadas por PR [EDITAR] | Baja | [CP] |
+| EST-21 | Documentación | README con arranque, variables de entorno y pruebas; JSDoc en funciones públicas | Baja | [CP] |
+| EST-22 | Producción | `NODE_ENV=production`, `helmet`, timeouts de servidor y cierre ordenado del proceso | Media | [OF] Express production best practices |
+| EST-23 | Declaración de uso de IA | El PR indica si hubo código generado con IA, o el commit lleva el trailer `Co-authored-by` del asistente [EDITAR] | Baja | [CP]; los trailers los generan Copilot y Aider según su documentación |
+| EST-24 | Revisión del código generado con IA | Todo código generado se revisa y se prueba como si lo hubiera escrito un tercero: verificar paquetes, APIs y seguridad | Media | [CP]; motivado por [ES] Spracklen 2024 y Pearce 2021 |

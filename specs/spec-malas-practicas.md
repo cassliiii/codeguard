@@ -1,31 +1,30 @@
 # Especificación: agente de malas prácticas (`codeguard-malas-practicas`)
 
-Versión 1.0 · Estado: validado en fase 0
+Versión 2.0 · JavaScript/Node.js backend · Basada en `knowledge/clean-code.md` v2.0
 
 ## Propósito
-Identificar prácticas que dificultan mantener, probar o entender el código, comparándolo contra la base de conocimientos.
+Detectar problemas de mantenibilidad y diseño con mediciones y umbrales trazables.
 
 ## Entradas
-- Alcance (archivo, carpeta, commit o PR).
-- `knowledge/clean-code.md` y `knowledge/estandares-empresa.md` (reglas CC-xx y EST-xx, umbrales y criterios de severidad).
-- Reportes de linters, si existen.
+- Alcance y contexto Node.
+- `knowledge/clean-code.md` y `knowledge/estandares-empresa.md`.
+- Reportes de ESLint o Semgrep en `reportes/`, si existen.
 
 ## Salidas
-- Tabla de hallazgos: ID, severidad, clasificación, archivo:línea, evidencia, regla incumplida (ID y nombre), confianza, acción sugerida.
-- Resumen de las prácticas que más deuda técnica generan, limitaciones y base de conocimientos usada.
+- Tabla: ID (CC-xx o EST-xx), severidad, archivo:línea, medición o evidencia, fuente, acción.
+- Limitaciones y versiones usadas.
 
 ## Criterios de aceptación
-1. Sobre `pagos.py`: cubre al menos 8 de las 10 prácticas esperadas (parámetros, responsabilidades, duplicación, código muerto, números mágicos, configuración fija, anidamiento, comentarios redundantes, documentación, pruebas).
-2. Sobre `utils.py`: máximo 2 hallazgos, todos de severidad Baja o Media defendible.
-3. Cada hallazgo cita el ID de la regla (CC o EST); solo usa "criterio general" si no existe regla.
-4. No reporta preferencias de estilo que no estén en el conocimiento.
-5. Agrupa problemas repetidos en un solo hallazgo con lista de ubicaciones.
-6. No repite hallazgos ya reportados como errores.
+1. Recorre todos los CC aplicables y mide cada umbral con la función citada.
+2. Sobre `pagos.js`: reporta al menos 5 de CC-11, CC-05, CC-12, CC-19, CC-21 y CC-08, sin repetir lo que ya es error (la línea 24 es ERR-22).
+3. Sobre `utils.js`: de 0 a 2 hallazgos, de severidad Baja.
+4. Ninguna mala práctica supera severidad Media.
+5. Si un EST sobrescribe un umbral, usa el del EST e indica que lo hace.
+6. Lo que no encaja va como CC-99, severidad Baja.
 
 ## Casos límite
-- Archivo muy pequeño: reporta poco o nada; no rellena.
-- Estándares de la organización distintos al conocimiento por defecto: prevalece `estandares-empresa.md`.
-- Falta de pruebas: solo se reporta si el alcance incluye código nuevo.
+- Sin reportes: usa lectura del código y lo declara.
+- Umbral por defecto sin editar: lo indica.
 
 ## Fuera de alcance
-Vulnerabilidades y fallos de ejecución (corresponden al agente de errores) y refactorizar el código.
+Detectar vulnerabilidades (corresponde a errores), ejecutar o modificar el código.
