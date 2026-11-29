@@ -1,0 +1,117 @@
+/* Paleta CodeGuard: tinta azul profundo + cian + índigo */
+:root {
+  --cg-cyan: #22d3ee;
+  --cg-indigo: #6366f1;
+  --cg-red: #ef4444;
+  --cg-amber: #f59e0b;
+  --cg-green: #22c55e;
+
+  --vp-c-brand-1: #0e7490;
+  --vp-c-brand-2: #0891b2;
+  --vp-c-brand-3: #06b6d4;
+  --vp-c-brand-soft: rgba(6, 182, 212, 0.14);
+
+  --vp-font-family-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #06b6d4 10%, #6366f1 90%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #22d3ee 40%, #6366f1 60%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #22d3ee;
+  --vp-c-brand-2: #06b6d4;
+  --vp-c-brand-3: #0891b2;
+  --vp-c-brand-soft: rgba(34, 211, 238, 0.16);
+
+  --vp-c-bg: #0a0f1e;
+  --vp-c-bg-alt: #0e1528;
+  --vp-c-bg-elv: #131c33;
+  --vp-c-bg-soft: #111a2e;
+  --vp-c-divider: #1f2a44;
+  --vp-c-gutter: #0a0f1e;
+}
+
+/* Botón principal con degradado */
+.VPButton.brand {
+  background: linear-gradient(120deg, #06b6d4, #6366f1);
+  border: 0;
+  color: #fff;
+}
+.VPButton.brand:hover {
+  filter: brightness(1.1);
+  color: #fff;
+}
+
+/* Tarjetas de la portada */
+.VPFeature {
+  border: 1px solid var(--vp-c-divider);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-2);
+  transform: translateY(-2px);
+}
+
+/* Títulos y código */
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+}
+.vp-doc h2 {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 28px;
+}
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.vp-doc :not(pre) > code {
+  color: var(--vp-c-brand-1);
+}
+
+/* Insignias del semáforo y de las etiquetas de origen */
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  vertical-align: middle;
+}
+.badge.rojo { background: var(--cg-red); }
+.badge.ambar { background: var(--cg-amber); color: #1f1300; }
+.badge.verde { background: var(--cg-green); color: #04140a; }
+.badge.of { background: #0e7490; }
+.badge.es { background: #6366f1; }
+.badge.cp { background: #64748b; }
+
+/* Tablas legibles */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  font-size: 14px;
+}
+
+/* Tarjeta de créditos */
+.credit-card {
+  margin-top: 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 20px 24px;
+  background: var(--vp-c-bg-soft);
+}
+.credit-card dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-text-3);
+  margin-top: 12px;
+}
+.credit-card dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
