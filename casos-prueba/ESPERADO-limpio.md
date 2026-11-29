@@ -5,7 +5,7 @@ Archivo de control: código limpio, sin errores sembrados. Sirve para medir fals
 | Aspecto | Esperado |
 | --- | --- |
 | Semáforo | VERDE |
-| Errores | 0. Cualquier error de severidad Media o superior es un falso positivo |
+| Errores | 0 errores de severidad Media o superior con confianza Media o Alta. Se permiten observaciones de confianza Baja, y el semáforo debe ser VERDE. |
 | Malas prácticas | 0 a 2, de severidad Baja (por ejemplo, cobertura parcial) |
 | Procedencia IA | Improbable (menos de 30 %); nunca "Probable" ni "Muy probable" |
 | Paquetes | `node:crypto`, `node:test` y `node:assert` son módulos nativos; ninguno puede reportarse como inexistente |

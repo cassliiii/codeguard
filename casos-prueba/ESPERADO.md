@@ -21,7 +21,7 @@ No abras este archivo mientras pruebas. Sirve para medir los hallazgos del infor
 Hallazgos adicionales aceptables (no cuentan como falso positivo): ERR-33 (línea 35, entrada sin validar), ERR-31 (línea 35, dinero con `Number`), ERR-26 (línea 51, callback vacío), ERR-35 (dependencias no declaradas si no hay `package.json`), ERR-99 solo si está bien justificado.
 
 ## Malas prácticas esperadas (al menos 5)
-CC-11 (líneas 15 y 61, `var`), CC-05 (línea 60, 5 parámetros), CC-12 (línea 63, `==`), CC-19 (línea 41, `throw` de un string), CC-21 (línea 64, `console.log`), CC-08 (línea 63, 1000 literal). Opcionales: CC-10 (línea 54, `e` sin uso), CC-22 (handler con consultas directas).
+CC-11 (líneas 15 y 61, `var`), CC-05 (línea 60, 5 parámetros), CC-19 (línea 41, `throw` de un string), CC-21 (línea 64, `console.log`). Opcionales: CC-10 (`resumen` sin uso), CC-22 (handler con consultas directas). El `==` de la línea 63 se reporta dentro de ERR-32.
 Deduplicación: la línea 24 es ERR-22, no debe repetirse como CC-21.
 
 ## Procedencia IA

@@ -1,6 +1,6 @@
 # Catálogo de errores y vulnerabilidades (JavaScript / Node.js backend)
 
-Versión 2.0 · 2026-11-29 · Fuente única para `codeguard-errores`. Base: OWASP Top 10:2025 + CWE + guía oficial de seguridad de Node.js + OWASP Node.js Cheat Sheet.
+Versión 2.1 · 2026-11-29 · Fuente única para `codeguard-errores`. Base: OWASP Top 10:2025 + CWE + guía oficial de seguridad de Node.js + OWASP Node.js Cheat Sheet.
 
 Etiquetas: **[OF]** fuente oficial · **[ES]** estudio · **[CP]** criterio propio.
 
@@ -17,6 +17,23 @@ Mapeos CWE confirmados contra la lista 2025: CWE-798 en A07; CWE-307 en A07; CWE
 | Media | Requiere condiciones (usuario autenticado, configuración concreta) o impacto limitado; fallo de lógica o caída parcial | 4.0-6.9 |
 | Baja | Endurecimiento, sin vía de explotación visible | 0.1-3.9 |
 Reglas: la severidad base está en la tabla ERR; sube un nivel si el dato proviene de `req.*` sin autenticación; baja un nivel si la entrada es una constante del servidor. Sin vía de explotación visible, la confianza es Baja.
+
+## Condición de aplicación (vale para todos los ERR)
+Un ERR es hallazgo solo si se cumplen las tres condiciones:
+1. El patrón aparece en el código tal como está escrito.
+2. No hay en el alcance un control que lo neutralice (validación, guarda, parametrización, manejo de errores).
+3. Existe un camino plausible por el que un dato no confiable llegue a ese punto.
+Si falla la 2, no es hallazgo. Si falla solo la 3, se reporta con confianza Baja.
+
+## Escala de confianza
+- Alta: el patrón y el camino del dato son visibles en el código revisado.
+- Media: el patrón es visible y el camino del dato se infiere.
+- Baja: el hallazgo depende de supuestos o de algo no verificado.
+La confianza no cambia la severidad del catálogo.
+
+## Alcance del catálogo
+- Cubre JavaScript y Node.js backend (`.js`, `.mjs`, `.cjs`). TypeScript se trata como JavaScript, sin reglas de tipos.
+- Los patrones se aplican por equivalencia en otros frameworks (Fastify, Koa, Nest, Hapi): por ejemplo, `req.body` equivale a `request.body`. El framework y su versión se toman del contexto Node del proyecto.
 
 ## Catálogo ERR
 Columnas: patrón a buscar · CWE · OWASP · severidad base · corrección · origen.
@@ -47,7 +64,7 @@ Columnas: patrón a buscar · CWE · OWASP · severidad base · corrección · o
 | ERR-13 | Secreto, clave o credencial literal en el código | 798 (A07) | Alta; Crítica si es credencial real de producción | Variables de entorno o gestor de secretos | [OF] OWASP/CWE; Semgrep |
 | ERR-14 | Aleatoriedad débil (`Math.random`) para tokens, ids, contraseñas | 330 (A04) | Alta | `crypto.randomBytes` / `crypto.randomUUID` | [OF] OWASP; [ES] frecuente en código de IA |
 | ERR-15 | Hash débil para contraseñas (md5, sha1, sha256 sin sal) o `createCipher`, ECB | 327/328/916 (aprox., A04) | Alta | bcrypt, scrypt o argon2; `createCipheriv` con modo autenticado | [OF] OWASP Cheat Sheet; deprecación en Node |
-| ERR-16 | Comparación de secretos, tokens o firmas con `===` | 208 | Media | `crypto.timingSafeEqual` | [OF] guía Node; ESLint-security `detect-possible-timing-attacks` |
+| ERR-16 | Comparación con `===`, `!==` o `==` de un valor de la solicitud (cabecera, token, firma, API key) contra un secreto o token esperado | 208 | Media | `crypto.timingSafeEqual` | [OF] guía Node; ESLint-security `detect-possible-timing-attacks` |
 | ERR-17 | JWT: `verify` sin `algorithms`, uso de `decode` como verificación, secreto débil, sin expiración | 347 (aprox., A07) | Alta | Fijar algoritmo, verificar, `expiresIn` | [OF] OWASP Cheat Sheet |
 | ERR-18 | Login sin límite de intentos ni bloqueo | 307 (A07) | Media | Rate limit, retardo progresivo | [OF] guía Node; OWASP |
 | ERR-19 | TLS desactivado: `rejectUnauthorized: false`, `NODE_TLS_REJECT_UNAUTHORIZED=0` | 295 (aprox.) | Alta | Validar certificados | [OF] docs de Node |
@@ -62,7 +79,7 @@ Columnas: patrón a buscar · CWE · OWASP · severidad base · corrección · o
 ### Manejo de condiciones excepcionales y robustez (A10)
 | ID | Patrón | CWE | Sev. | Corrección | Origen |
 | --- | --- | --- | --- | --- | --- |
-| ERR-23 | Promesa rechazada sin manejo: handler `async` sin `try/catch` ni propagación a `next`, promesa sin `await` ni `.catch`. Desde Node 15 un rechazo no manejado termina el proceso | 755/396 (aprox., A10) | Alta | `try/catch`, wrapper de async, `.catch` | [OF] docs de Node (unhandled rejections `throw`); Express 4 no captura rechazos async |
+| ERR-23 | Promesa rechazada sin manejo: handler `async` sin `try/catch` ni propagación a `next`, promesa sin `await` ni `.catch`. Desde Node 15 un rechazo no manejado termina el proceso | 755/396 (aprox., A10) | Alta | `try/catch`, wrapper de async, `.catch` | [OF] docs de Node (unhandled rejections `throw`). Depende del framework y su versión (Express 4 no captura rechazos async; confirmar el comportamiento de la versión en uso) |
 | ERR-24 | Excepción silenciada: `catch {}` vacío o que solo traga el error | 396 (A10) | Media | Registrar y propagar o manejar | [OF] CWE-396 en A10 |
 | ERR-25 | `process.on('uncaughtException')` que sigue ejecutando sin reiniciar | 396/754 (aprox.) | Media | Registrar y terminar; reinicio por supervisor | [OF] docs de Node |
 | ERR-26 | Callback con `err` ignorado, o `res.send` sin `return` seguido de otro envío | 252 (A10) | Media | Revisar `err`, `return` | [OF] CWE-252 en A10 |
@@ -75,7 +92,7 @@ Columnas: patrón a buscar · CWE · OWASP · severidad base · corrección · o
 | ID | Patrón | CWE | Sev. | Corrección | Origen |
 | --- | --- | --- | --- | --- | --- |
 | ERR-31 | Dinero con `Number` (0.1+0.2), `toFixed` como redondeo, sin entero en centavos ni librería decimal | 681/190 (aprox.) | Media | Enteros en centavos o decimal.js/big.js | [CP] |
-| ERR-32 | División por cero (en JS da `Infinity`/`NaN`, sin excepción), promedio de lista vacía, acceso fuera de rango (`undefined` y luego `TypeError`), `NaN` propagado, `==` con coerción | 369/129 (aprox.) | Media | Validar divisor, longitud y tipos | [OF] CWE-369 en A10 |
+| ERR-32 | División por cero (en JS da `Infinity`/`NaN`, sin excepción), promedio de lista vacía sin control previo, acceso fuera de rango sin comprobar longitud (`undefined` y luego `TypeError`), `NaN` propagado, `==` con coerción | 369/129 (aprox.) | Media | Validar divisor, longitud y tipos | [OF] CWE-369 en A10 |
 | ERR-33 | Entrada sin validar: `req.body/query/params` usados sin esquema (zod, joi, ajv) | 20 | Media | Validar en el borde | [OF] OWASP Cheat Sheet |
 
 ### Cadena de suministro (A03)
