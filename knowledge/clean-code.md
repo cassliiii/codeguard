@@ -1,6 +1,6 @@
 # Buenas prácticas y malas prácticas (JavaScript / Node.js backend)
 
-Versión 2.0 · 2026-11-29 · Fuente única para `codeguard-malas-practicas`.
+Versión 2.1 · 2026-11-29 · Fuente única para `codeguard-malas-practicas`.
 
 Etiquetas: **[OF]** fuente oficial o valor por defecto de herramienta · **[CP]** criterio propio. Los umbrales son valores por defecto de ESLint, Biome o nodebestpractices cuando se indica; `estandares-empresa.md` puede sobrescribirlos.
 
@@ -8,6 +8,19 @@ Reglas generales:
 - Una mala práctica es de mantenibilidad. Nunca supera severidad **Media**. Si el problema provoca un fallo o una vulnerabilidad, es un ERR (ver `owasp-top10.md`) y aquí no se repite.
 - Severidad por defecto: Baja. Se indica Media donde corresponde.
 - Un umbral solo se reporta con la medición real (líneas, conteos) y la función citada.
+
+## Condición de aplicación (vale para todos los CC)
+Una práctica es hallazgo solo si se cumplen las tres condiciones:
+1. Se midió o se observó en el código y se cita la medición o la línea.
+2. El proyecto no declara una convención distinta a propósito (EST de la empresa o configuración del linter del repo). Si la declara, rige esa convención.
+3. No es código generado, de terceros o de configuración automática.
+Si falla la 2 o la 3, no es hallazgo.
+
+## Escala de confianza
+- Alta: el patrón y el camino del dato son visibles en el código revisado.
+- Media: el patrón es visible y el camino del dato se infiere.
+- Baja: el hallazgo depende de supuestos o de algo no verificado.
+La confianza no cambia la severidad del catálogo.
 
 ## Complejidad y tamaño
 | ID | Práctica | Umbral | Sev. | Origen |

@@ -11,14 +11,14 @@ Etiquetas de origen: **[OF]** fuente oficial · **[ES]** estudio o paper · **[C
 | ID | Señal | Peso | Evidencia exigida | Falsos positivos a descartar | Origen |
 | --- | --- | --- | --- | --- | --- |
 | SIG-01 | Paquete importado que no existe en npm (404 en el registro). Si la consulta no fue posible: "no verificado", peso 15 | 35 | Nombre exacto, archivo:línea del `require`/`import`, resultado de PRO-01 | Ver exclusiones de PRO-01 | [ES] Spracklen et al. 2024: 21,3 % de paquetes inventados en JS (15,8 % en Python); 43 % se repite en 10/10 intentos. Peso [CP] |
-| SIG-02 | API, método u opción que no existe (en la doc de Node de la versión usada o en el paquete instalado). Sin poder comprobarlo: "no verificado", peso 12 | 30 | Llamada citada, doc o fuente consultada, versión | Método agregado en versión nueva: comparar con `engines` / versión del paquete | [CP] sobre alucinación de APIs |
+| SIG-02 | API, método u opción que no existe (en la doc de Node de la versión usada o en el paquete instalado). Solo cuenta con una duda concreta y citada (nombre o versión que la doc no respalda); una API estable y documentada no cuenta, ni la falta de `engines`. Con duda concreta no comprobable: "no verificado", peso 12 | 30 | Llamada citada, doc o fuente consultada, versión | Método agregado en versión nueva: comparar con `engines` / versión del paquete | [CP] sobre alucinación de APIs |
 | SIG-03 | Residuo literal de asistente: frases como "Here is the…", "As an AI", "I hope this helps", marcadores `// ... rest of the code`, `// existing code here`, bloques con fences de Markdown dentro del archivo | 30 | Texto literal y línea | Documentación que cita esas frases a propósito | [CP] |
 
 ## Nivel B: señales contextuales (suman hasta 30)
 | ID | Señal | Peso | Evidencia exigida | Origen |
 | --- | --- | --- | --- | --- |
 | SIG-04 | Estilo distinto al del resto del repo (indentación, módulos CJS/ESM, manejo de errores, nombres) | 10 | Comparación real citando al menos 2 archivos del repo con su línea. Sin comparación, no suma | [CP] |
-| SIG-05 | Historial: archivo completo y extenso en un solo commit, sin iteraciones ni correcciones posteriores | 8 | Hash del commit y tamaño (vía MCP de GitHub). Sin acceso al historial: "no verificable" | [CP] |
+| SIG-05 | Historial: archivo de 200 líneas o más en un solo commit, sin iteraciones, correcciones ni pruebas posteriores | 8 | Hash del commit y tamaño (vía MCP de GitHub). Sin acceso al historial: "no verificable" | [CP] |
 | SIG-06 | Uso de APIs de Node ya deprecadas (`new Buffer()` DEP0005, `fs.exists` DEP0034, `util.isArray` DEP0044) o de patrones anteriores a la versión declarada en `engines` | 6 | Línea y número DEP | [OF] lista de deprecaciones de Node; el peso es [CP]. El modelo repite patrones de su entrenamiento, pero también hay código humano antiguo |
 | SIG-07 | Dos o más patrones inseguros típicos del código generado (`Math.random` para tokens CWE-330, `eval` CWE-94, `innerHTML` CWE-79, `exec` con concatenación CWE-78) | 6 | Al menos 2 categorías distintas con línea. Se cruza con ERR del archivo `owasp-top10.md` | [ES] Pearce et al. 2021 (~40 % de programas vulnerables en 89 escenarios); peso [CP] |
 | SIG-08 | Marcadores de ejemplo sin reemplazar: `your-api-key`, `changeme`, `example.com`, datos `foo/bar`, `// TODO: implement` en funciones expuestas | 8 | Literal y línea | [CP] |
@@ -44,7 +44,9 @@ Todas las del Nivel C son [CP]: son rasgos que también produce un humano discip
 | CTR-03 | Historial incremental: commits pequeños, mensajes específicos, correcciones | 10 | Vía MCP |
 | CTR-04 | Commit anterior a 2021 (antes de los asistentes de código masivos) | 20 | [CP] |
 | CTR-05 | Rasgos humanos: typos, jerga local, TODO personales, comentarios de contexto interno | 5 | Mostrar ejemplo |
-| CTR-06 | El estándar de la empresa exige JSDoc/comentarios (EST) | 5 | Anula SIG-09 y SIG-10 |
+| CTR-06 | El estándar de la empresa exige JSDoc/comentarios (EST) | 0 | Anula SIG-09 y SIG-10; no resta además |
+
+CTR-01 y CTR-02 solo restan si hay presente una señal a la que aplican, y como máximo el peso de esas señales.
 
 ## Declaración explícita (se informa aparte, no suma al puntaje)
 | ID | Declaración | Evidencia |
