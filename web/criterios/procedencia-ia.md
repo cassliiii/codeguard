@@ -18,15 +18,17 @@ No existe un detector fiable de código generado con IA. Los estudios de detecto
 | SIG-02 | API o método que no existe, con una duda concreta y citada | 30 | <span class="badge cp">CP</span> |
 | SIG-03 | Residuo literal de asistente (`// ... rest of the code`, "As an AI", fences de Markdown) | 30 | <span class="badge cp">CP</span> |
 
+La declaración explícita de uso de IA (`Co-authored-by`, `Agent-Logs-Url`, "(aider)") se apoya en <span class="badge of">OF</span> documentación de GitHub y de Aider.
+
 ### Nivel B: señales contextuales (suman hasta 30)
 
-| ID | Señal | Peso |
-| --- | --- | --- |
-| SIG-04 | Estilo distinto al del resto del repositorio (exige comparar con al menos 2 archivos) | 10 |
-| SIG-05 | Archivo de 200 líneas o más en un solo commit, sin iteraciones | 8 |
-| SIG-06 | APIs de Node deprecadas (DEP0005, DEP0034, DEP0044) | 6 |
-| SIG-07 | Dos o más patrones inseguros típicos (`Math.random` para tokens, `eval`, `exec` con concatenación) | 6 |
-| SIG-08 | Marcadores de ejemplo sin reemplazar (`changeme`, `your-api-key`) | 8 |
+| ID | Señal | Peso | Origen |
+| --- | --- | --- | --- |
+| SIG-04 | Estilo distinto al del resto del repositorio (exige comparar con al menos 2 archivos) | 10 | <span class="badge cp">CP</span> |
+| SIG-05 | Archivo de 200 líneas o más en un solo commit, sin iteraciones | 8 | <span class="badge cp">CP</span> |
+| SIG-06 | APIs de Node deprecadas (DEP0005, DEP0034, DEP0044) | 6 | <span class="badge of">OF</span> lista de deprecaciones de Node; el peso es <span class="badge cp">CP</span> |
+| SIG-07 | Dos o más patrones inseguros típicos (`Math.random` para tokens, `eval`, `exec` con concatenación) | 6 | <span class="badge es">ES</span> Pearce et al. 2021; el peso es <span class="badge cp">CP</span> |
+| SIG-08 | Marcadores de ejemplo sin reemplazar (`changeme`, `your-api-key`) | 8 | <span class="badge cp">CP</span> |
 
 ### Nivel C: señales débiles (suman hasta 15)
 

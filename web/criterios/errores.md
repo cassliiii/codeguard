@@ -25,16 +25,18 @@ La severidad base está en el catálogo. Sube un nivel si el dato proviene de `r
 
 ## Catálogo por categoría
 
-| Categoría OWASP 2025 | IDs | Ejemplos |
-| --- | --- | --- |
-| A05 Inyección | ERR-01 a ERR-05 | SQL por concatenación, NoSQL, `exec` con entrada, `eval`, XSS |
-| A01 Control de acceso | ERR-06 a ERR-12 | Path traversal, SSRF, endpoints sin autenticación, mass assignment, contaminación de prototipo |
-| A02, A04, A07 Configuración, criptografía, autenticación | ERR-13 a ERR-21 | Secretos en el código, `Math.random`, hash débil, comparación no constante, JWT, TLS desactivado, CORS permisivo |
-| A09 Registro | ERR-22 | Secretos en logs |
-| A10 Condiciones excepcionales | ERR-23 a ERR-30 | Promesas sin manejo, `catch` vacío, bloqueo del event loop, ReDoS |
-| Lógica y datos | ERR-31 a ERR-33 | Dinero con `Number`, división por cero, entrada sin validar |
-| A03 Cadena de suministro | ERR-34, ERR-35 | Paquete inexistente, dependencias no declaradas |
-| Fuera de catálogo | ERR-99 | Hallazgo que no encaja; confianza máxima Media |
+| Categoría OWASP 2025 | IDs | Ejemplos | Fuente |
+| --- | --- | --- | --- |
+| A05 Inyección | ERR-01 a ERR-05 | SQL por concatenación, NoSQL, `exec` con entrada, `eval`, XSS | <span class="badge of">OF</span> OWASP Top 10:2025 (A05), OWASP Node.js Cheat Sheet, reglas `no-eval` de ESLint |
+| A01 Control de acceso | ERR-06 a ERR-12 | Path traversal, SSRF, endpoints sin autenticación, mass assignment, contaminación de prototipo | <span class="badge of">OF</span> OWASP Top 10:2025 (A01), guía de seguridad de Node.js |
+| A02, A04, A07 Configuración, criptografía, autenticación | ERR-13 a ERR-21 | Secretos en el código, `Math.random`, hash débil, comparación no constante, JWT, TLS desactivado, CORS permisivo | <span class="badge of">OF</span> OWASP Top 10:2025, OWASP Cheat Sheet, guía de Node.js, Express en producción. <span class="badge es">ES</span> Pearce et al. 2021 para `Math.random` |
+| A09 Registro | ERR-22 | Secretos en logs | <span class="badge of">OF</span> OWASP Top 10:2025 (A09), OWASP Cheat Sheet |
+| A10 Condiciones excepcionales | ERR-23 a ERR-30 | Promesas sin manejo, `catch` vacío, bloqueo del event loop, ReDoS | <span class="badge of">OF</span> documentación de Node.js (rechazos no manejados), "Don't Block the Event Loop", CWE-396, 252 y 369 en A10 |
+| Lógica y datos | ERR-31 a ERR-33 | Dinero con `Number`, división por cero, entrada sin validar | <span class="badge of">OF</span> CWE-369 y OWASP Cheat Sheet (validación). <span class="badge cp">CP</span> ERR-31 |
+| A03 Cadena de suministro | ERR-34, ERR-35 | Paquete inexistente, dependencias no declaradas | <span class="badge of">OF</span> guía de Node.js, nodebestpractices. <span class="badge es">ES</span> Spracklen et al. 2024 |
+| Fuera de catálogo | ERR-99 | Hallazgo que no encaja; confianza máxima Media | <span class="badge cp">CP</span> |
+
+Etiquetas: <span class="badge of">OF</span> fuente oficial (documentación de OWASP, Node.js, Express, ESLint) · <span class="badge es">ES</span> estudio académico · <span class="badge cp">CP</span> criterio propio. El detalle completo está en [Fuentes y límites](/criterios/fuentes).
 
 ## Ejemplos de patrones
 
