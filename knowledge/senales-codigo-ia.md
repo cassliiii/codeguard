@@ -1,70 +1,85 @@
-Versión: 1.0 — Fecha: 2026-11-28
+# Señales de procedencia IA (JavaScript / Node.js backend)
 
-# Señales de código generado con IA
+Versión 2.0 · 2026-11-29 · Fuente única de señales, pesos, cálculo y niveles para `codeguard-procedencia-ia`.
 
-Base de conocimiento para el agente de procedencia IA. Ninguna señal prueba por sí sola que un código sea de IA, y personas con experiencia también escriben código limpio y bien comentado. Todo se usa como probabilidad con evidencias, nunca como veredicto. Esta lista es una guía práctica, no una verdad científica: revísala con tus propios casos de prueba.
+## Principio
+No existe un detector fiable de código generado con IA: los estudios de detectores reportan F1 de ~43-45 en datasets distintos al de entrenamiento y caídas a ~0.50 de exactitud cuando cambia el modelo generador [ES]. Por eso este archivo prioriza **hechos verificables** (paquetes que no existen, APIs inventadas, residuos literales, atribución declarada) y trata el estilo como evidencia débil. El resultado es una **probabilidad con evidencia, nunca un veredicto**, con máximo 90 %.
 
-Cómo citar: usa el identificador, por ejemplo "SIG-01".
+Etiquetas de origen: **[OF]** fuente oficial · **[ES]** estudio o paper · **[CP]** criterio propio (heurística, ajustable).
 
-## Señales de peso alto
+## Nivel A: hechos verificables (peso alto)
+| ID | Señal | Peso | Evidencia exigida | Falsos positivos a descartar | Origen |
+| --- | --- | --- | --- | --- | --- |
+| SIG-01 | Paquete importado que no existe en npm (404 en el registro). Si la consulta no fue posible: "no verificado", peso 15 | 35 | Nombre exacto, archivo:línea del `require`/`import`, resultado de PRO-01 | Ver exclusiones de PRO-01 | [ES] Spracklen et al. 2024: 21,3 % de paquetes inventados en JS (15,8 % en Python); 43 % se repite en 10/10 intentos. Peso [CP] |
+| SIG-02 | API, método u opción que no existe (en la doc de Node de la versión usada o en el paquete instalado). Sin poder comprobarlo: "no verificado", peso 12 | 30 | Llamada citada, doc o fuente consultada, versión | Método agregado en versión nueva: comparar con `engines` / versión del paquete | [CP] sobre alucinación de APIs |
+| SIG-03 | Residuo literal de asistente: frases como "Here is the…", "As an AI", "I hope this helps", marcadores `// ... rest of the code`, `// existing code here`, bloques con fences de Markdown dentro del archivo | 30 | Texto literal y línea | Documentación que cita esas frases a propósito | [CP] |
 
-| ID | Señal | Cómo verificarla | Falsos positivos posibles |
+## Nivel B: señales contextuales (suman hasta 30)
+| ID | Señal | Peso | Evidencia exigida | Origen |
+| --- | --- | --- | --- | --- |
+| SIG-04 | Estilo distinto al del resto del repo (indentación, módulos CJS/ESM, manejo de errores, nombres) | 10 | Comparación real citando al menos 2 archivos del repo con su línea. Sin comparación, no suma | [CP] |
+| SIG-05 | Historial: archivo completo y extenso en un solo commit, sin iteraciones ni correcciones posteriores | 8 | Hash del commit y tamaño (vía MCP de GitHub). Sin acceso al historial: "no verificable" | [CP] |
+| SIG-06 | Uso de APIs de Node ya deprecadas (`new Buffer()` DEP0005, `fs.exists` DEP0034, `util.isArray` DEP0044) o de patrones anteriores a la versión declarada en `engines` | 6 | Línea y número DEP | [OF] lista de deprecaciones de Node; el peso es [CP]. El modelo repite patrones de su entrenamiento, pero también hay código humano antiguo |
+| SIG-07 | Dos o más patrones inseguros típicos del código generado (`Math.random` para tokens CWE-330, `eval` CWE-94, `innerHTML` CWE-79, `exec` con concatenación CWE-78) | 6 | Al menos 2 categorías distintas con línea. Se cruza con ERR del archivo `owasp-top10.md` | [ES] Pearce et al. 2021 (~40 % de programas vulnerables en 89 escenarios); peso [CP] |
+| SIG-08 | Marcadores de ejemplo sin reemplazar: `your-api-key`, `changeme`, `example.com`, datos `foo/bar`, `// TODO: implement` en funciones expuestas | 8 | Literal y línea | [CP] |
+
+## Nivel C: señales débiles (suman hasta 15 en total)
+Solo apoyan; nunca bastan para pasar de "Posible".
+| ID | Señal | Peso | Evidencia exigida |
 | --- | --- | --- | --- |
-| SIG-01 | Dependencias inexistentes | Buscar cada paquete importado en su registro oficial (PyPI, npm, Maven). Si no existe, es señal fuerte de alucinación | Paquetes privados de la organización; paquetes eliminados recientemente |
-| SIG-02 | Funciones, métodos o parámetros inventados | Comparar con la documentación oficial de la librería: llamadas a funciones que no existen en esa versión | Versión distinta a la documentada; extensiones propias |
-| SIG-03 | Restos literales de un asistente | Frases como "Here is the code", "as an AI language model", "puedes ajustar según tus necesidades", o placeholders como `# TODO: implement`, `pass`, `...` sin implementar | Código de plantilla de tutoriales |
-| SIG-04 | Commit único y grande | En el historial: un solo commit que añade un módulo completo (cientos de líneas) sin iteraciones previas, y mensaje genérico | Importación de código existente; copia desde otro repositorio |
+| SIG-09 | Comentarios que repiten lo que hace la línea, en al menos la mitad de las funciones | 4 | 3 ejemplos con línea |
+| SIG-10 | JSDoc uniforme en todas las funciones, incluso triviales (mínimo 5 funciones) | 3 | Conteo funciones con/sin JSDoc |
+| SIG-11 | Nombres genéricos dominantes (`data`, `result`, `response`, `item`, `handler`, `temp`) | 3 | Conteo y ejemplos |
+| SIG-12 | `try/catch` genérico con el mismo log idéntico en 3 o más sitios | 4 | 3 líneas |
+| SIG-13 | Estructura simétrica de boilerplate (validar, try, responder) repetida sin variación | 3 | 3 funciones citadas |
+| SIG-14 | Mezcla sin motivo de callbacks, promesas y async/await en el mismo archivo | 3 | Líneas de cada estilo |
 
-## Señales de peso medio
+Todas las del Nivel C son [CP]: son rasgos que también produce un humano disciplinado o un formateador.
 
-| ID | Señal | Cómo verificarla | Falsos positivos posibles |
+## Contraseñales (restan)
+| ID | Contraseñal | Resta | Efecto |
 | --- | --- | --- | --- |
-| SIG-10 | Estilo distinto al resto del repo | Comparar nomenclatura, formato, estructura y nivel de comentarios con otros archivos del mismo proyecto | Varios autores; código tomado de otro proyecto |
-| SIG-11 | Comentarios que repiten el código | Comentarios como `# incrementa el contador` sobre `contador += 1`, en casi todas las líneas | Estilo didáctico de cursos o tutoriales |
-| SIG-12 | Docstrings uniformes y exhaustivos | Todas las funciones con docstring del mismo formato (parámetros, retorno, ejemplos), incluso las triviales | Generadores de documentación; normas internas estrictas |
-| SIG-13 | Autor sin historial previo en ese componente | En el historial: quien aporta el módulo no ha tocado nada similar antes | Personal nuevo; reorganización de equipos |
+| CTR-01 | Existe Prettier/ESLint configurado en el repo | 5 | Explica uniformidad: aplica sobre SIG-04, SIG-10, SIG-13 |
+| CTR-02 | Archivo producido por generador (express-generator, Nest CLI, create-*, plantilla del repo) | 5 | Ignorar Nivel C de ese archivo |
+| CTR-03 | Historial incremental: commits pequeños, mensajes específicos, correcciones | 10 | Vía MCP |
+| CTR-04 | Commit anterior a 2021 (antes de los asistentes de código masivos) | 20 | [CP] |
+| CTR-05 | Rasgos humanos: typos, jerga local, TODO personales, comentarios de contexto interno | 5 | Mostrar ejemplo |
+| CTR-06 | El estándar de la empresa exige JSDoc/comentarios (EST) | 5 | Anula SIG-09 y SIG-10 |
 
-## Señales de peso bajo
-
-| ID | Señal | Cómo verificarla | Falsos positivos posibles |
-| --- | --- | --- | --- |
-| SIG-20 | Manejo de errores genérico y repetitivo | `try/except Exception` o `catch (e)` en casi todas las funciones, con el mismo mensaje | Práctica común de principiantes |
-| SIG-21 | Nombres genéricos | Abundancia de `data`, `result`, `helper`, `process_data` | Falta de criterio al nombrar |
-| SIG-22 | Sobreingeniería | Clases, interfaces o patrones que el problema no necesita | Diseño anticipado deliberado |
-| SIG-23 | Uniformidad "demasiado perfecta" | Simetría y regularidad que no aparecen en el resto del repositorio | Formateadores automáticos y linters |
-
-## Señales de declaración (no son detección)
-
-| ID | Señal | Cómo verificarla |
+## Declaración explícita (se informa aparte, no suma al puntaje)
+| ID | Declaración | Evidencia |
 | --- | --- | --- |
-| DEC-01 | Trailer `Co-authored-by` de un asistente o mención de IA en el mensaje de commit | Revisar el historial del commit |
-| DEC-02 | Declaración de uso de IA en la descripción del Pull Request (EST-23) | Revisar la plantilla del PR |
+| DEC-01 | Atribución en commits: trailer `Co-authored-by` con asistente (Copilot, Claude…), `Agent-Logs-Url`, sufijo "(aider)" en autor/committer, "Generated with…" | Hash y trailer literal. [OF] docs de GitHub (commits de agentes de Copilot) y de Aider |
+| DEC-02 | Declaración en PR, README o comentario (se contrasta con EST-23) | Cita textual y ubicación |
 
-Si existe declaración, úsala como evidencia directa y anótalo en el informe. Si no existe y las señales son altas, mencionarlo como observación de proceso, no como acusación.
+Si hay DEC, el informe dice "Uso de IA declarado" y el puntaje inferido se presenta como complemento. Declarar IA no es una falta; no declararla solo es incumplimiento si EST-23 lo exige.
 
-## Cómo calcular el puntaje
-
-Guía orientativa para razonar, no una fórmula exacta:
-
-1. Cada señal de peso alto confirmada aporta entre 20 y 30 puntos.
-2. Cada señal de peso medio aporta entre 8 y 15 puntos.
-3. Cada señal de peso bajo aporta entre 2 y 5 puntos.
-4. Un máximo de 90: nunca se declara certeza.
-5. Si no hay ninguna señal alta, el puntaje no debe superar 55.
-6. Si hay declaración explícita de uso de IA (DEC-01 o DEC-02), se informa como "declarado" y el puntaje pasa a describir qué proporción del código parece generada.
-
-## Niveles
+## Cálculo [CP]
+1. Nivel A: suma de pesos (cada señal cuenta una vez).
+2. Nivel B: suma, tope 30. Nivel C: suma, tope 15.
+3. Restar contraseñales. Mínimo 0, máximo 90.
+4. Regla de tope: sin ninguna señal de Nivel A ni DEC, el puntaje máximo es 59.
+5. Una señal cuenta solo si su evidencia cumple la columna "Evidencia exigida". Si no, se lista en "buscadas, no encontradas".
 
 | Puntaje | Nivel |
 | --- | --- |
-| 0 a 29 | Improbable |
-| 30 a 59 | Posible |
-| 60 a 79 | Probable |
-| 80 a 90 | Muy probable |
+| 0-29 | Improbable |
+| 30-59 | Posible |
+| 60-79 | Probable |
+| 80-90 | Muy probable |
 
-## Reglas de uso
+Confianza: **Alta** con al menos una señal A verificada y una B; **Media** con solo A, o B más C; **Baja** con solo C o con evidencia "no verificada".
 
-- Siempre presentar las señales encontradas y las buscadas pero no encontradas.
-- Hablar del código, nunca acusar a una persona.
-- Anotar en "Limitaciones" lo que no se pudo verificar (por ejemplo, si no hubo acceso al historial de Git).
-- Código mixto (escrito por una persona y editado con IA, o al revés) es común: indica que el resultado es una estimación del archivo completo y no de cada línea.
+## PRO-01 Verificación de paquetes (npm)
+1. Extraer nombres de `require()`, `import … from` e `import()` del alcance.
+2. Excluir antes de consultar: módulos nativos de Node (con o sin `node:`, p. ej. fs, path, http, https, crypto, stream, events, util, os, url, child_process, zlib, readline, worker_threads, assert, buffer, net, dns, tls, cluster, perf_hooks, timers, y `node:test`), rutas relativas o absolutas, alias (`paths` de tsconfig/jsconfig, campo `imports` con `#`), paquetes de `workspaces`, y paquetes privados o con registro propio en `.npmrc`.
+3. Si el paquete figura en `package-lock.json` con `resolved` e `integrity`, se considera existente.
+4. Si no, consultar `https://registry.npmjs.org/<paquete>` (para scoped, confirmar la codificación `@scope%2Fnombre`, no verificada). 404 resulta en SIG-01 con la nota "no existe en el registro público". Sin acceso de red: SIG-01 "no verificado".
+5. Si el paquete existe pero no está en `package.json`, no es SIG-01: es dependencia no declarada (ERR de dependencias).
+6. Paquete que existe pero es muy reciente y de pocas descargas: se indica "revisar manualmente" sin sumar puntos [CP] (riesgo de registro malicioso de nombres alucinados).
+
+## Límites
+- La probabilidad no prueba autoría ni identifica personas.
+- Código mixto: el puntaje es del archivo completo.
+- Un código humano muy limpio puede parecer IA y un código de IA editado puede parecer humano.
+- Los pesos y niveles son heurísticos y deben calibrarse con casos propios de la organización.
